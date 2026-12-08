@@ -1,5 +1,9 @@
 # Change Log
 
+## v2.2.3
+
+Fixes sensor authentication to the st2 API by using only the configured API key. The sensor container's temporary auth token expires and caused 401 errors on long running sensors.
+
 ## v2.2.2
 
 Fixes the payload format of batched result records.
