@@ -19,6 +19,7 @@ from st2client.client import Client
 import requests
 import socket
 import json
+import os
 
 PENDING_STATUSES = [
     st2client.commands.action.LIVEACTION_STATUS_REQUESTED,
@@ -64,6 +65,11 @@ class ServicelyQueueSensor(PollingSensor):
 
             st2_fqdn = socket.getfqdn()
             st2_url = "https://{}/".format(st2_fqdn)
+
+            # Drop the sensor container's temporary auth token so the client
+            # authenticates with the API key only. The temporary token is never
+            # refreshed and is rejected once it expires, even with a valid key.
+            os.environ.pop('ST2_AUTH_TOKEN', None)
 
             self.st2_client = Client(base_url=st2_url, api_key=st2_token)
 
